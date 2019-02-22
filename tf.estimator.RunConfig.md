@@ -7,7 +7,7 @@ Estimator에서 실행을 구체화 한다.
 `save_checkpoints_steps`: 몇 스텝 마다 ckpt를 저장할 건지 정의한다.   
   
 `save_checkpoints_secs`: 몇 초마다 ckpt를 저장한 건지 정의한다.  
-(`save_checkpoints_steps`와 양립할 수 없다. 7200으로 설정되어 있었는데, 시간이 지나도 ckpt가 저장되지 않아 애먹었다. step 마다 저장하는게 아직은 속편하다.)  
+(save_checkpoints_steps와 양립할 수 없다. 7200으로 설정되어 있었는데, 시간이 지나도 ckpt가 저장되지 않아 애먹었다. step 마다 저장하는게 아직은 속편하다.)  
     
 `keep_checkpoint_max`: ckpt를 저장할 디렉토리에 ckpt를 몇 개 까지 저장할 건지 설정한다.  
   
