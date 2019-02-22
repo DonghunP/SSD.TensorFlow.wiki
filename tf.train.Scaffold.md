@@ -1,0 +1,1 @@
+[tf.train.Scaffold](https://www.tensorflow.org/api_docs/python/tf/train/Scaffold)
