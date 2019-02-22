@@ -42,3 +42,35 @@ train_ssd에는 3가지 Loss가 등장한다.
     total_loss = tf.add(cross_entropy + loc_loss, tf.multiply(params['weight_decay'], tf.add_n(l2_loss_vars), name='l2_loss'), name='total_loss')
 ```
 
+```python
+    if mode == tf.estimator.ModeKeys.TRAIN:
+        global_step = tf.train.get_or_create_global_step()
+
+        lr_values = [params['learning_rate'] * decay for decay in params['lr_decay_factors']]
+        learning_rate = tf.train.piecewise_constant(tf.cast(global_step, tf.int32),
+                                                    [int(_) for _ in params['decay_boundaries']],
+                                                    lr_values)
+        truncated_learning_rate = tf.maximum(learning_rate, tf.constant(params['end_learning_rate'], dtype=learning_rate.dtype), name='learning_rate')
+        # Create a tensor named learning_rate for logging purposes.
+        tf.summary.scalar('learning_rate', truncated_learning_rate)
+
+        optimizer = tf.train.MomentumOptimizer(learning_rate=truncated_learning_rate,
+                                                momentum=params['momentum'])
+        optimizer = tf.contrib.estimator.TowerOptimizer(optimizer)
+
+        # Batch norm requires update_ops to be added as a train_op dependency.
+        update_ops = tf.get_collection(tf.GraphKeys.UPDATE_OPS)
+        with tf.control_dependencies(update_ops):
+            train_op = optimizer.minimize(total_loss, global_step)
+    else:
+        train_op = None
+
+    return tf.estimator.EstimatorSpec(
+                              mode=mode,
+                              predictions=predictions,
+                              loss=total_loss,
+                              train_op=train_op,
+                              eval_metric_ops=metrics,
+                              scaffold=tf.train.Scaffold(init_fn=get_init_fn()))
+```
+
