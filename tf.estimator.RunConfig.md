@@ -13,7 +13,7 @@ Estimator에서 실행을 구체화 한다.
   
 `log_step_count_steps`: 경과를 보여줄때 몇 스텝마다 결과를 보여줄 건지 정한다.  
   
-`session_config`: 값으로 들어가는 tf.ConfigProto(~~~)에 `intra_op_parallelism_threads`, `inter_op_parallelism_threads` 등 어려운 개념이 들어간다. **(추후 정리)**
+`session_config`: 세션 설정이다. 값으로 들어가는 tf.ConfigProto(~~~)에 `intra_op_parallelism_threads`, `inter_op_parallelism_threads` 등 어려운 개념이 들어간다. **(추후 정리)**
 
 ```python
 #Line: 408 ~ 425
